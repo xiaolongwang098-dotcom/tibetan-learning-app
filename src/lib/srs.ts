@@ -628,6 +628,19 @@ export function parseBackupPayload(
   }
 }
 
+const NOTE_SEPARATOR = '\n---\n';
+
+function missingNoteSections(note: string, existingNote: string): string[] {
+  const splitNote = (value: string) => value.replace(/\r\n/g, '\n').split(NOTE_SEPARATOR).map(section => section.trim());
+  const existingSections = new Set(splitNote(existingNote));
+  return [...new Set(splitNote(note))].filter(section => section && !existingSections.has(section));
+}
+
+function notesConflict(localNote: string, incomingNote: string): boolean {
+  return missingNoteSections(incomingNote, localNote).length > 0 &&
+    missingNoteSections(localNote, incomingNote).length > 0;
+}
+
 export function mergeOverridePair(
   cur: UserOverride,
   inc: UserOverride,
@@ -641,10 +654,13 @@ export function mergeOverridePair(
   let mergedNote: string | undefined;
   let synthesizedCombinedNote = false;
   if (curNote && incNote) {
-    if (curNote === incNote) {
+    const addedSections = missingNoteSections(incNote, curNote);
+    if (addedSections.length === 0) {
       mergedNote = curNote;
+    } else if (missingNoteSections(curNote, incNote).length === 0) {
+      mergedNote = incNote;
     } else if (noteStrategy === 'both') {
-      mergedNote = `${curNote}\n---\n${incNote}`;
+      mergedNote = [curNote, ...addedSections].join(NOTE_SEPARATOR);
       synthesizedCombinedNote = true;
     } else {
       mergedNote = primary.note?.trim() || secondary.note?.trim();
@@ -671,7 +687,7 @@ export function findNoteConflicts(
     if (!incNote) continue;
     const curNote = current.overrides?.[k]?.note?.trim() ?? '';
     if (!curNote) continue;
-    if (curNote !== incNote) {
+    if (notesConflict(curNote, incNote)) {
       conflicts.push({ key: k, localNote: curNote, incomingNote: incNote });
     }
   }
@@ -694,7 +710,7 @@ export function findPendingLegacyNoteConflicts(
     const incNote = ov?.note?.trim() ?? '';
     const curNote = progress.overrides?.[tk]?.note?.trim() ?? '';
     if (!incNote || !curNote) continue;
-    if (curNote !== incNote) {
+    if (notesConflict(curNote, incNote)) {
       seen.add(tk);
       conflicts.push({ key: tk, localNote: curNote, incomingNote: incNote });
     }

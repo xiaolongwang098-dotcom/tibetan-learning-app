@@ -1428,8 +1428,11 @@ export const MePage: React.FC<Props> = ({
 
       <details className="group rounded-2xl border border-app-warm-border bg-app-surface">
         <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 px-4 py-2.5 text-sm font-semibold text-app-secondary [&::-webkit-details-marker]:hidden">
-          数据管理
-          <ChevronDown className="h-4 w-4 transition-transform group-open:rotate-180" aria-hidden="true" />
+          <span className="mr-auto">数据管理</span>
+          {preImportSnapshot && (
+            <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-xs text-emerald-800">有恢复点</span>
+          )}
+          <ChevronDown className="h-4 w-4 shrink-0 transition-transform group-open:rotate-180" aria-hidden="true" />
         </summary>
         <div className="px-2 pb-2">{renderBackupCard()}</div>
       </details>
