@@ -1,0 +1,323 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-app-canvas: var(--bg-canvas);
+  --color-app-surface: var(--bg-surface);
+  --color-app-subtle: var(--bg-subtle);
+  --color-app-paper: var(--bg-paper);
+  --color-app-paper-light: var(--bg-paper-light);
+  --color-app-warm-border: var(--border-warm);
+  --color-app-subtle-border: var(--border-subtle);
+  --color-app-muted-border: var(--border-muted);
+  --color-app-track: var(--bg-track);
+  --color-app-ink: var(--ink-primary);
+  --color-app-secondary: var(--ink-secondary);
+  --color-app-muted-ink: var(--ink-muted);
+  --color-app-crimson: var(--accent-crimson);
+  --color-app-lapis: var(--accent-lapis);
+  --color-app-saffron: var(--accent-saffron);
+  --color-app-action-crimson: var(--action-crimson);
+  --color-app-action-crimson-hover: var(--action-crimson-hover);
+  --color-app-action-lapis: var(--action-lapis);
+  --color-app-action-lapis-hover: var(--action-lapis-hover);
+  --color-app-action-ink: var(--action-ink);
+  --color-app-action-ink-hover: var(--action-ink-hover);
+  --color-app-action-amber: var(--action-amber);
+  --color-app-action-amber-hover: var(--action-amber-hover);
+  --color-app-action-green: var(--action-green);
+  --color-app-action-green-hover: var(--action-green-hover);
+}
+
+@font-face {
+  font-family: 'Noto Serif Tibetan Local';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('./assets/fonts/NotoSerifTibetan.woff2') format('woff2');
+  unicode-range: U+0F00-0FFF, U+200C-200D, U+25CC, U+3008-300B;
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --bg-canvas: #FAF7F2;
+    --bg-surface: #FFFFFF;
+    --bg-subtle: #F3EDE3;
+    --bg-paper: #FDF9F3;
+    --bg-paper-light: #FFFDF9;
+    --bg-track: #EDE5D6;
+    --border-warm: #E7DEC9;
+    --border-subtle: #F3EDE3;
+    --border-muted: #D6CBB8;
+    --ink-primary: #1E1B18;
+    --ink-secondary: #5C534A;
+    --ink-muted: #75695D;
+    --accent-crimson: #A93226;
+    --accent-lapis: #1F5C70;
+    --accent-saffron: #C4841D;
+    --action-crimson: #A93226;
+    --action-crimson-hover: #8E281E;
+    --action-lapis: #1F5C70;
+    --action-lapis-hover: #174859;
+    --action-ink: #1E1B18;
+    --action-ink-hover: #332E29;
+    --action-amber: #92400E;
+    --action-amber-hover: #78350F;
+    --action-green: #047857;
+    --action-green-hover: #065F46;
+  }
+
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg-canvas: #201C19;
+    --bg-surface: #28231F;
+    --bg-subtle: #342C25;
+    --bg-paper: #2B241E;
+    --bg-paper-light: #2D2621;
+    --bg-track: #44382E;
+    --border-warm: #493C32;
+    --border-subtle: #3A3028;
+    --border-muted: #645244;
+    --ink-primary: #F4E8DA;
+    --ink-secondary: #CEC0B0;
+    --ink-muted: #B8A795;
+    --accent-crimson: #F6A296;
+    --accent-lapis: #94CAD9;
+    --accent-saffron: #EFC16D;
+    --action-crimson: #A94235;
+    --action-crimson-hover: #933A30;
+    --action-lapis: #286278;
+    --action-lapis-hover: #215569;
+    --action-ink: #57483C;
+    --action-ink-hover: #685748;
+    --action-amber: #8D512A;
+    --action-amber-hover: #79421C;
+    --action-green: #2D6E58;
+    --action-green-hover: #275E4D;
+
+    --color-amber-50: #3B2D1B;
+    --color-amber-100: #4A361D;
+    --color-amber-200: #614925;
+    --color-amber-300: #816538;
+    --color-amber-400: #B58949;
+    --color-amber-500: #E8AF53;
+    --color-amber-600: #CA9447;
+    --color-amber-700: #F3BC65;
+    --color-amber-800: #FFD28C;
+    --color-amber-900: #FFDEAA;
+    --color-amber-950: #FFE5BF;
+    --color-red-50: #3C2825;
+    --color-red-100: #49302B;
+    --color-red-200: #69443D;
+    --color-red-300: #936258;
+    --color-red-600: #F6A296;
+    --color-rose-50: #3C282B;
+    --color-sky-50: #23333A;
+    --color-sky-100: #2A414A;
+    --color-sky-200: #42616C;
+    --color-emerald-50: #23352D;
+    --color-emerald-100: #2C4338;
+    --color-emerald-200: #416655;
+    --color-emerald-500: #75BC99;
+    --color-emerald-600: #459371;
+    --color-emerald-700: #89CBA9;
+    --color-emerald-800: #A0D9B9;
+    --color-emerald-900: #B8E3C9;
+    --color-emerald-950: #D1ECDB;
+    --color-stone-100: #342C25;
+    --color-stone-300: #645244;
+    --color-stone-700: #CEC0B0;
+    --color-blue-50: #27343F;
+    --color-blue-200: #475B72;
+    --color-blue-700: #A9C7F1;
+    --color-indigo-50: #303145;
+    --color-indigo-200: #535574;
+    --color-indigo-700: #C2C5F3;
+    --color-violet-50: #383045;
+    --color-violet-200: #645474;
+    --color-violet-700: #D5BDF1;
+    --color-teal-50: #223731;
+    --color-teal-200: #41665A;
+    --color-teal-700: #9BD3C4;
+  }
+
+  html,
+  body {
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+  }
+}
+
+.font-tibetan {
+  font-family: 'Noto Serif Tibetan Local', 'Noto Serif Tibetan', 'Noto Sans Tibetan', 'Kailasa', 'Microsoft Himalaya', serif;
+  line-height: 2.15;
+  padding-top: 0.14em;
+  font-feature-settings: "kern" 1, "liga" 1;
+}
+
+.tibetan-display {
+  font-family: 'Noto Serif Tibetan Local', 'Noto Serif Tibetan', 'Noto Sans Tibetan', 'Kailasa', 'Microsoft Himalaya', serif;
+  line-height: 2.15;
+  padding-top: 0.16em;
+  letter-spacing: 0.01em;
+}
+
+.phonetics-lab-input {
+  height: 3.75rem;
+  padding: .275rem .875rem;
+  font-size: 1.65rem;
+  line-height: 1.7;
+}
+
+.phonetics-letter,
+.phonetics-letter-preview {
+  padding-top: 0;
+  line-height: 1.7;
+}
+
+.phonetics-letter {
+  font-size: clamp(1.4rem, 6.3vw, 1.75rem);
+}
+
+.phonetics-letter-preview {
+  font-size: clamp(2.1rem, 10vw, 2.5rem);
+}
+
+@media (max-height: 460px) {
+  #root:has(.quiz-wylie-input:enabled) .mobile-nav {
+    display: none;
+  }
+
+  .quiz-wylie-prompt {
+    padding-bottom: .5rem;
+  }
+
+  .quiz-wylie-prompt .tibetan-display {
+    font-size: 2.1rem;
+    line-height: 1.65;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.pt-safe {
+  padding-top: max(0.5rem, env(safe-area-inset-top));
+}
+
+.pb-safe {
+  padding-bottom: max(0.375rem, env(safe-area-inset-bottom));
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-muted);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ink-muted);
+}
+
+.study-toolbar {
+  display: grid;
+  gap: .5rem;
+  padding-bottom: .6rem;
+}
+
+.recall-face {
+  display: grid;
+  grid-template-rows: minmax(min-content, 5fr) auto minmax(0, 3fr);
+}
+
+.recall-word {
+  display: grid;
+  min-width: 0;
+  place-items: end center;
+  padding-block: .75rem clamp(.1rem, 1.6dvh, 1rem);
+}
+
+.study-word-text {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  line-height: 1.65;
+  padding-top: 0;
+  font-size: clamp(2.75rem, calc(2.35rem + 2.9vw), 3.6rem);
+}
+
+.recall-hints {
+  padding: .5rem .25rem .75rem;
+}
+
+.recall-prompt {
+  color: var(--ink-secondary);
+  font-size: .82rem;
+}
+
+.study-actions {
+  padding-block: clamp(.52rem, 1.4dvh, .9rem);
+}
+
+.study-actions button {
+  min-height: clamp(48px, 6.6dvh, 64px);
+  padding-block: .4rem;
+}
+
+.study-word-actions button {
+  min-height: clamp(55px, 7.7dvh, 74px);
+}
+
+.calendar-day {
+  height: clamp(35px, 6.4dvh, 48px);
+}
+
+@media (max-width: 639px) {
+  .learn-home { gap: clamp(8px, 1.6dvh, 15px); }
+  .learn-home .text-lg { font-size: 1rem; }
+  .learn-home h1 { font-size: 1.28rem; }
+  .learn-home .home-stage { padding: 16px; gap: 13px; }
+  .home-stage .py-5 { padding-block: 12px; }
+  .home-tools button { padding: 14px; }
+  .home-tools .mt-4 { margin-top: 8px; }
+}
+
+@media (max-width: 639px) and (max-height: 740px) {
+  .home-frame { padding-block: 8px; }
+  .learn-home .home-status { padding-block: 7px; }
+  .learn-home .home-stage { padding: 10px 12px; gap: 8px; }
+  .home-stage-intro > :not(:last-child) { margin-bottom: 4px; }
+  .learn-home h1 { font-size: 1.09rem; }
+  .home-stage-intro p { font-size: .73rem; line-height: 1.4; }
+  .home-stage .py-5 { padding-block: 7px; }
+  .home-tools button { padding: 7px 8px; flex-direction: row; justify-content: flex-start; align-items: center; gap: 6px; }
+  .home-tools .mt-4 { margin: 0; }
+  .home-tools .h-11 { height: 30px; width: 30px; }
+  .home-tools .text-lg { font-size: .87rem; }
+  .home-tools .text-xs { font-size: .66rem; }
+  .home-resume, .home-quick { padding: 6px 10px; }
+  .home-resume .home-resume-icon { height: 36px; width: 36px; }
+  .home-quick button { display: flex; align-items: center; justify-content: center; gap: 5px; min-height: 36px; }
+}
+
+@media (max-height: 650px) {
+  .study-calendar section { padding: 8px 10px; }
+  .study-calendar .grid span.py-2 { padding-block: 3px; }
+}

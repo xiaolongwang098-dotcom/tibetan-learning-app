@@ -1,0 +1,9 @@
+{
+  "appId": "com.bodyig.tibetan",
+  "appName": "雪域阶梯藏语",
+  "webDir": "dist",
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#FAF7F2"
+  }
+}
